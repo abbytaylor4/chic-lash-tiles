@@ -42,6 +42,8 @@ async function refreshInventory(){
   }
   render();
   products.forEach((p,i)=>{
+    const card=document.getElementById('add-'+i)?.closest('.product');
+    if(card)card.style.order=inventoryReady && p.stock===0?'1':'0';
     const stockText=document.getElementById('stock-'+i);
     if(stockText&&!inventoryReady)stockText.textContent='INVENTORY TEMPORARILY UNAVAILABLE';
     if(stockText&&inventoryReady&&p.stock===0&&![2,11].includes(i))stockText.textContent='SOLD OUT';
