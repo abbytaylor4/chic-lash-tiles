@@ -1,5 +1,5 @@
 const crypto=require("crypto");
-const {PRODUCT_NAMES,RETIRED,PRICE_CENTS,square,inventory}=require("./square-products");
+const {PRODUCT_NAMES,RETIRED,priceCents,square,inventory}=require("./square-products");
 const reply=(statusCode,data)=>({statusCode,headers:{"Content-Type":"application/json","Cache-Control":"no-store"},body:JSON.stringify(data)});
 exports.handler=async event=>{
   if(event.httpMethod!=="POST")return reply(405,{error:"POST required"});
@@ -22,9 +22,10 @@ exports.handler=async event=>{
     }
     let subtotal=0;
     const lineItems=cart.items.map(item=>{
-      subtotal+=item.quantity*PRICE_CENTS;
+      const unitPrice=priceCents(item.id);
+      subtotal+=item.quantity*unitPrice;
       return {catalog_object_id:stock[item.id].variationId,quantity:String(item.quantity),
-        base_price_money:{amount:PRICE_CENTS,currency:"USD"}};
+        base_price_money:{amount:unitPrice,currency:"USD"}};
     });
     const freeShipping=subtotal>3000;
     if(cart.delivery==="shipping"&&!freeShipping){
