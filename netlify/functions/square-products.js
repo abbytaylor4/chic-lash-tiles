@@ -26,11 +26,23 @@ const PRODUCT_NAMES = [
   "Mocha Leopard",
   "Polka Dot Star",
   "CHIC Primer",
-  "CHIC Super Bonder"
+  "CHIC Super Bonder",
+  "Strawberries & Cream",
+  "Who's Victoria?",
+  "Blush Bunny",
+  "Cotton Candy Stripes",
+  "Midnight Blush",
+  "Pink Lemonade",
+  "Lace Affair",
+  "Bora Bora",
+  "Espresso Zebra",
+  "Spa Angel",
+  "White Tiger",
+  "Tortoise"
 ];
 
 const RETIRED = new Set([
-  "Polka-Dot Character", "Iced Coffee Character", "Pink Bow Girl",
+  "Iced Coffee Character", "Pink Bow Girl",
   "Chic Girl", "Pink Croissant", "C’est La Vie"
 ]);
 const PRICE_CENTS = 1300;
@@ -99,6 +111,7 @@ async function getProducts() {
     const target = normalize(name);
     const aliases = {
       "neutral zebra": ["nuetral zebra"],
+      "strawberries cream": ["strawberries cream polka dot", "strawberry cream polka dot", "strawberries cream polka dots", "strawberry cream polka dots", "strawberries and cream polka dot", "strawberries and cream polka dots"],
       "pink stardust": ["stardust"],
       "chic primer": ["primer", "lash primer", "chic lash primer", "the prep edit", "primer the prep edit", "chic primer the prep edit"],
       "chic super bonder": ["bonder", "super bonder", "lash bonder", "chic bonder", "chic lash bonder", "lash super bonder", "chic lash super bonder", "the retention edit", "super bonder the retention edit", "chic super bonder the retention edit"]
