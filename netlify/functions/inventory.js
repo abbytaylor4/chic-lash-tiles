@@ -1,13 +1,7 @@
 const {inventory}=require("./square-products");
 exports.handler=async event=>{
-  if(event.httpMethod!=="GET")return {statusCode:405,body:"GET required"};
-  try {
-    const products=await inventory();
-    return {statusCode:200,headers:{"Content-Type":"application/json","Cache-Control":"no-store"},
-      body:JSON.stringify({products})};
-  }catch(error){
-    console.error("Inventory loading failed",error);
-    return {statusCode:503,headers:{"Content-Type":"application/json","Cache-Control":"no-store"},
-      body:JSON.stringify({error:"Live inventory is temporarily unavailable"})};
-  }
+ const headers={"Content-Type":"application/json","Cache-Control":"no-store"};
+ if(event.httpMethod!=="GET") return {statusCode:405,headers,body:JSON.stringify({error:"GET required"})};
+ try {return {statusCode:200,headers,body:JSON.stringify({products:await inventory()})};}
+ catch(e){console.error("Inventory failed",e);return {statusCode:503,headers,body:JSON.stringify({error:"Inventory temporarily unavailable"})};}
 };
